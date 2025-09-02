@@ -1,5 +1,5 @@
 ﻿# Usar a imagem oficial do SDK para buildar a aplicação
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /app
 
 # Copiar os arquivos do projeto e restaurar dependências
@@ -11,7 +11,7 @@ COPY . ./
 RUN dotnet publish -c Release -o out
 
 # Imagem final para rodar a aplicação
-FROM mcr.microsoft.com/dotnet/aspnet:7.0
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 
 # Copiar os arquivos publicados da etapa build
@@ -22,3 +22,4 @@ EXPOSE 80
 
 # Comando para rodar a aplicação
 ENTRYPOINT ["dotnet", "DBheartzAPI.dll"]
+
