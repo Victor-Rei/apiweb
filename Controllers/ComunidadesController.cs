@@ -1,0 +1,61 @@
+﻿using DBheartzAPI.Data;
+using DBheartzAPI.DTO;
+using DBheartzAPI.Models;
+using Humanizer;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace DBheartzAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ComunidadesController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+        public ComunidadesController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost("inserir-comunidade")]
+        public async Task<IActionResult> InserirComunidade(Comunidade comunidade) {
+            var nomeParam = new SqlParameter("@nomecom", comunidade.Nome);
+            var descParam = new SqlParameter("@desc", comunidade.Descricao);
+            var codParam = new SqlParameter("@codfun", comunidade.CodFunc);
+
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC inserirComunidade @nomecom, @codfun,@desc",
+                nomeParam, codParam, descParam
+            );
+            return Ok("Comunidade inserida no banco.");
+        }
+
+        [HttpPut("alterar-comunidade/{id}")]
+        public async Task<IActionResult> AtualizarComunidade(int id,Comunidade comunidade)
+        {
+            var nomeParam = new SqlParameter("@nomecom", comunidade.Nome);
+            var descParam = new SqlParameter("@desc", comunidade.Descricao);
+            var codParam = new SqlParameter("@codcom", id);
+
+
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC atualizarComunidade @codcom, @nomecom,@desc",
+                codParam, nomeParam, descParam
+            );
+            return Ok("Comunidade atualizada no banco.");
+        }
+        [HttpDelete("deletar-comunidade/{id}")]
+        public async Task<IActionResult> DeletarComunidade(int id)
+        {
+            var codParam = new SqlParameter("@codcom", id);
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC deletarComunidade @codcom",
+                codParam
+            );
+            return Ok("Comunidade deletada no banco.");
+        }
+
+    }
+}

@@ -1,0 +1,40 @@
+﻿using DBheartzAPI.Data;
+using DBheartzAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace DBheartzAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class MensagemMuraisController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+        public MensagemMuraisController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost("inserir-mensagemmural/{codmural}")]
+        public async Task<IActionResult> InserirMensagemMural(MensagemMural dto, int codmural)
+        {
+            var codUsuParam = new SqlParameter("@codmural", codmural);
+            var conteudoParam = new SqlParameter("@conteudo", dto.Conteudo); 
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC inserirMensagemMural @codmural,@conteudo",
+                codUsuParam, conteudoParam
+                );
+            return Ok("Mensagem de mural inserida no banco.");
+        }
+        [HttpDelete("deletar-mensagemmural/{codmensagemmural}")]
+        public async Task<IActionResult> DeletarMensagemMural(int codmensagemmural)
+        {
+            var codmenParam = new SqlParameter("@codmensagem", codmensagemmural);
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC deletarMensagemMural @codmensagem", codmenParam
+                );
+            return Ok("Mensagem de mural deletada do banco");
+        }
+    }
+}

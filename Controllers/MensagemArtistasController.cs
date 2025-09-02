@@ -1,0 +1,50 @@
+﻿using DBheartzAPI.Data;
+using DBheartzAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace DBheartzAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class MensagemArtistasController : ControllerBase
+
+    {
+        private readonly AppDbContext _context;
+
+        public MensagemArtistasController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost("inserir-mensagemartista/{codartista}/{codusu}")]
+        public async Task<IActionResult> InserirMensagemArtista(MensagemArtista dto, int codartista, int codusu)
+        {
+            var codParam = new SqlParameter("@codartista", codartista);
+            var codusuParam = new SqlParameter("@codusu", codusu);
+            var conteudoParam = new SqlParameter("@conteudo", dto.Conteudo);
+            var avalParam = new SqlParameter("@aval", dto.Avaliacao);
+
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC inserirMensagemArtista @codartista,@codusu,@conteudo,@aval",
+                codParam, codusuParam, conteudoParam, avalParam
+              );
+            return Ok("Mensagem de artista inserida no banco");
+        }
+        [HttpDelete("deletar-mensagemartista/{codmen}")]
+        public async Task<IActionResult> DeletarMensagemArtista(int codmen)
+        {
+            var codParam = new SqlParameter("@codmensagem", codmen);
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC deletarMensagemArtista @codmensagem",
+                codParam
+              );
+            return Ok("Mensagem de artista deletada do banco");
+        }
+    }
+}
