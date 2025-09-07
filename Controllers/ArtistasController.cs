@@ -43,7 +43,7 @@ namespace DBheartzAPI.Controllers
             var codParam = new SqlParameter("@codartista",id);
             var nomeParam = new SqlParameter("@nomeart",dto.Nome);
             var descParam = new SqlParameter("@desc",dto.Descricao);
-            var emailParam = new SqlParameter("@email",dto.Email);
+          //  var emailParam = new SqlParameter("@email",dto.Email);
             var prodParam = new SqlParameter("@produtora",dto.Produtora);
             var fotoParam = new SqlParameter("@foto",dto.Foto);
             var genoParam = new SqlParameter("@genero",dto.GeneroMusical);
@@ -68,3 +68,4 @@ namespace DBheartzAPI.Controllers
         }
     }
 }
+
