@@ -25,7 +25,19 @@ namespace DBheartzAPI.DTO
         public string? SenhaAtual { get; set; }
         private string formatarFone(string fone)
         {
-            return Convert.ToUInt64(fone).ToString(@"(00) 00000-0000");
+             // Remove tudo que não for número
+  string numeros = Regex.Replace(fone, "[^0-9]", "");
+
+  // Garante que tem exatamente 11 dígitos
+  if (numeros.Length != 11)
+      throw new FormatException("Número de telefone inválido. Deve conter 11 dígitos.");
+
+  // Converte pra UInt64 (se quiser garantir que é número mesmo)
+  ulong numero = Convert.ToUInt64(numeros);
+
+  // Formata como (00) 00000-0000
+  return numero.ToString(@"(00) 00000-0000");
         }
     }
 }
+
