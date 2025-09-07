@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
+
 
 namespace DBheartzAPI.DTO
 {
@@ -40,4 +42,5 @@ namespace DBheartzAPI.DTO
         }
     }
 }
+
 
