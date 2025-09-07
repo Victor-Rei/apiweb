@@ -13,7 +13,7 @@ namespace DBheartzAPI.Models
     {
         [Key]
         public int CodArtista { get; set; }
-        public string Email { get; set; }
+        public string? Email { get; set; }
         public string Nome { get; set; }
         public string Descricao { get; set; }
         public string GeneroMusical { get; set; }
@@ -25,3 +25,4 @@ namespace DBheartzAPI.Models
 
     }
 }
+
