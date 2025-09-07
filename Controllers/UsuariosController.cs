@@ -237,5 +237,34 @@ namespace DBheartzAPI.Controllers
             return Ok(sucesso);
 
         }
+         [HttpGet("buscar-usuario/{id}")]
+ public async Task<ActionResult<IEnumerable<UsuarioDTO>>> BuscarUsuario(int id)
+ {
+     var usu = await _context.Usuarios
+.Where(a => a.CodUsuario == id)
+.Select(a => new UsuarioDTO
+{
+    CodUsuario = a.CodUsuario,
+    Nome = a.Nome,
+    Email = a.Email,
+    Sexo = a.Sexo,
+    Ponto = a.Ponto,
+    Foto = a.Foto,
+    Fone = a.Fone,
+    DataNascimento = a.DataNascimento,
+    DataCriacao = a.DataCriacao,
+    Codigo = a.Codigo,
+    Descricao = a.Descricao
+})
+.FirstOrDefaultAsync();
+
+     if (usu == null)
+     {
+         return NotFound("Usuário não encontrado.");
+     }
+
+     return Ok(usu);
+ }
     }
 }
+
