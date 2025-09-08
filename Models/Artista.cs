@@ -16,6 +16,7 @@ namespace DBheartzAPI.Models
         public string Email { get; set; }
         public string Nome { get; set; }
         public string Descricao { get; set; }
+         [Column("genero_musical")]
         public string GeneroMusical { get; set; }
         public decimal Avaliacao { get; set; }
         public string Foto { get; set; }
@@ -25,5 +26,6 @@ namespace DBheartzAPI.Models
 
     }
 }
+
 
 
