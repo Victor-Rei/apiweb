@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using DBheartzAPI.DTO;
 using DBheartzAPI.Data;
+using DBheartzAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -66,7 +67,36 @@ namespace DBheartzAPI.Controllers
 
             return Ok("Artista deletado no banco.");
         }
+         [HttpGet("buscar-artista/{id}")]
+ public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarArtista(int id)
+ {
+     var art = await _context.Set<Artista>().FromSqlRaw("SELECT * FROM artista_grupo WHERE CodArtista = {0}", id).FirstOrDefaultAsync();
+
+  /*   var art = await _context.Artistas
+.Where(a => a.CodArtista == id)
+.Select(a => new ArtistaDTO
+{
+    CodArtista = a.CodArtista,
+    Nome = a.Nome,
+    Email = a.Email,
+    GeneroMusical = a.GeneroMusical,
+    Descricao = a.Descricao,
+    Foto = a.Foto,
+    Produtora = a.Produtora,
+    DataCriacao = a.DataCriacao,
+    Avaliacao = a.Avaliacao
+})
+.FirstOrDefaultAsync();*/
+
+     if (art == null)
+     {
+         return NotFound("Artista não encontrado.");
+     }
+
+     return Ok(art);
+ }
     }
 }
+
 
 
