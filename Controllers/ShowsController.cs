@@ -33,7 +33,7 @@ namespace DBheartzAPI.Controllers
             return Ok("Show inserido no banco.");
         }
 
-        [HttpPut("alterar-show{codshow}")]
+        [HttpPut("alterar-show/{codshow}")]
         public async Task<IActionResult> AlterarShow(Show dto,int codshow)
         {
             var codShowParam = new SqlParameter("@codshow",codshow);
@@ -68,7 +68,7 @@ namespace DBheartzAPI.Controllers
    .Where(a => a.CodShow == id)
    .Select(a => new Show
    {
-       CodUsuario = a.CodShow,
+       CodShow = a.CodShow,
        Nome = a.Nome,
        Email = a.Email,
        Horario = a.Horario,
@@ -88,4 +88,5 @@ namespace DBheartzAPI.Controllers
     }
     }
 }
+
 
