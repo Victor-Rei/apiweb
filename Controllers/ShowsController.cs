@@ -60,5 +60,32 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Show deletado do banco.");
         }
+        
+      [HttpGet("buscar-show/{id}")]
+    public async Task<ActionResult<IEnumerable<Show>>> BuscarShow(int id)
+    {
+        var show = await _context.Shows
+   .Where(a => a.CodShow == id)
+   .Select(a => new Show
+   {
+       CodUsuario = a.CodShow,
+       Nome = a.Nome,
+       Email = a.Email,
+       Horario = a.Horario,
+       Local = a.Local,
+       Foto = a.Foto,
+       DataShow = a.DataShow,
+       Descricao = a.Descricao
+   })
+   .FirstOrDefaultAsync();
+
+        if (show == null)
+        {
+            return NotFound("Usuário não encontrado.");
+        }
+
+        return Ok(show);
+    }
     }
 }
+
