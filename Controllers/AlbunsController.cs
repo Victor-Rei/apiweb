@@ -61,5 +61,31 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Álbum deletado do banco.");
         }
+          [HttpGet("buscar-album/{id}")]
+  public async Task<ActionResult<IEnumerable<Album>>> BuscarAlbum(int id)
+  {
+      var alb = await _context.Albuns
+ .Where(a => a.CodAlbum == id)
+ .Select(a => new Album
+ {
+     CodAlbum = a.CodAlbum,
+     Nome = a.Nome,
+     CodArtista = a.CodArtista,
+     Avaliacao = a.Avaliacao,
+     Foto = a.Foto,
+     DataCriacao = a.DataCriacao,
+     Descricao = a.Descricao,
+     GeneroMusical = a.GeneroMusical
+ })
+ .FirstOrDefaultAsync();
+
+      if (alb == null)
+      {
+          return NotFound("Álbum não encontrado.");
+      }
+
+      return Ok(alb);
+  }
     }
 }
+
