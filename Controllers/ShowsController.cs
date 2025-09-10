@@ -70,7 +70,6 @@ namespace DBheartzAPI.Controllers
    {
        CodShow = a.CodShow,
        Nome = a.Nome,
-       Email = a.Email,
        Horario = a.Horario,
        Local = a.Local,
        Foto = a.Foto,
@@ -88,5 +87,6 @@ namespace DBheartzAPI.Controllers
     }
     }
 }
+
 
 
