@@ -1,5 +1,7 @@
 ﻿using Humanizer;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 
 namespace DBheartzAPI.Models
 {
@@ -17,4 +19,5 @@ namespace DBheartzAPI.Models
         public DateOnly DataCriacao { get; set; }
     }
 }
+
 
