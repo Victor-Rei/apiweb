@@ -35,7 +35,7 @@ namespace DBheartzAPI.Controllers
             return Ok("Álbum inserido no banco.");
         }
 
-        [HttpPut("alterar-album{codalbum}")]
+        [HttpPut("alterar-album/{codalbum}")]
         public async Task<IActionResult> AlterarAlbum(Album dto, int codalbum)
         {
             var codParam = new SqlParameter("@codalbum", codalbum);
@@ -88,4 +88,5 @@ namespace DBheartzAPI.Controllers
   }
     }
 }
+
 
