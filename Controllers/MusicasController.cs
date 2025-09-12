@@ -64,5 +64,31 @@ namespace DBheartzAPI.Controllers
             );
             return Ok("Música deletada do banco.");
         }
+         [HttpGet("buscar-musica/{id}")]
+ public async Task<ActionResult<IEnumerable<Musica>>> BuscarMusica(int id)
+ {
+     var ms = await _context.Musicas
+.Where(a => a.CodMusica == id)
+.Select(a => new Musica
+{
+    CodMusica = a.CodMusica,
+    Nome = a.Nome,
+    Letra = a.Letra,
+    Avaliacao = a.Avaliacao,
+    Idioma = a.Idioma,
+    Duracao = a.Duracao,
+    CodAlbum = a.CodAlbum,
+    DataCriacao = a.DataCriacao
+})
+.FirstOrDefaultAsync();
+
+     if (ms == null)
+     {
+         return NotFound("Música não encontrada.");
+     }
+
+     return Ok(ms);
+ }
     }
 }
+
