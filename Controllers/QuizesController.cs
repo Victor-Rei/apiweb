@@ -76,7 +76,7 @@ namespace DBheartzAPI.Controllers
             return Ok("Pontuação atualizada no banco");
         }
          [HttpGet("buscar-quiz/{id}")]
- public async Task<ActionResult<IEnumerable<Quiz>>> BuscarUsuario(int id)
+ public async Task<ActionResult<IEnumerable<Quiz>>> BuscarQuiz(int id)
  {
      var qz = await _context.Quizes
 .Where(a => a.CodQuiz == id)
@@ -101,4 +101,5 @@ namespace DBheartzAPI.Controllers
  }
     }
 }
+
 
