@@ -75,5 +75,30 @@ namespace DBheartzAPI.Controllers
              );
             return Ok("Pontuação atualizada no banco");
         }
+         [HttpGet("buscar-quiz/{id}")]
+ public async Task<ActionResult<IEnumerable<Quiz>>> BuscarUsuario(int id)
+ {
+     var qz = await _context.Quizes
+.Where(a => a.CodQuiz == id)
+.Select(a => new Quiz
+{
+    CodQuiz = a.CodQuiz,
+    Nome = a.Nome,
+    Tipo = a.Tipo,
+    CodFunc = a.CodFunc,
+    DataCriacao = a.DataCriacao,
+    Foto = a.Foto,
+    Descricao = a.Descricao
+})
+.FirstOrDefaultAsync();
+
+     if (qz == null)
+     {
+         return NotFound("Quiz não encontrado.");
+     }
+
+     return Ok(qz);
+ }
     }
 }
+
