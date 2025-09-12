@@ -39,5 +39,26 @@ namespace DBheartzAPI.Controllers
               );
             return Ok("Pergunta deletada do banco");
         }
+         [HttpGet("buscar-pergunta/{id}")]
+ public async Task<ActionResult<IEnumerable<Pergunta>>> BuscarPergunta(int id)
+ {
+     var per = await _context.Perguntas
+.Where(a => a.CodPergunta == id)
+.Select(a => new Pergunta
+{
+    CodQuiz = a.CodQuiz,
+    Enunciado = a.Enunciado,
+    CodPergunta = a.CodPergunta
+})
+.FirstOrDefaultAsync();
+
+     if (per == null)
+     {
+         return NotFound("Pergunta não encontrada.");
+     }
+
+     return Ok(per);
+ }
     }
 }
+
