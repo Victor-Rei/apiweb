@@ -41,5 +41,27 @@ namespace DBheartzAPI.Controllers
               );
             return Ok("Alternativa deletada do banco");
         }
+         [HttpGet("buscar-alternativa/{id}")]
+ public async Task<ActionResult<IEnumerable<Alternativa>>> BuscarAlternativa(int id)
+ {
+     var alt = await _context.Alternativas
+.Where(a => a.CodAlternativa == id)
+.Select(a => new Alternativa
+{
+    Correta = a.Correta,
+    Texto = a.Texto,
+    CodPergunta = a.CodPergunta,
+    CodAlternativa = a.CodAlternativa
+})
+.FirstOrDefaultAsync();
+
+     if (alt == null)
+     {
+         return NotFound("Alternativa não encontrada.");
+     }
+
+     return Ok(alt);
+ }
     }
 }
+
