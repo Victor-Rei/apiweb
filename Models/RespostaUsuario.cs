@@ -6,7 +6,8 @@ namespace DBheartzAPI.Models
     {
         public int CodPergunta { get; set; }
         public int CodAlternativa { get; set; }
-        public string CodUsuario { get; set; }
+        public int CodUsuario { get; set; }
 
     }
 }
+
