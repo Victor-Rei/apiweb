@@ -43,5 +43,22 @@ namespace DBheartzAPI.Controllers
               );
             return Ok("Resposta de usuário deletada do banco");
         }
+         [HttpGet("buscar-respostausuario/{id}/{cod}")]
+ public async Task<ActionResult<IEnumerable<RespostaUsuario>>> BuscarRespostausuario(int id, int cod)
+ {
+     var sql = "SELECT * FROM resposta_usuario WHERE CodPergunta = {0} AND CodUsuario = {1}";
+
+     var rp = await _context.RespostaUsuarios
+         .FromSqlRaw(sql, id, cod)
+         .AsNoTracking()
+         .FirstOrDefaultAsync();
+     if (rp == null)
+     {
+         return NotFound("Resposta não encontrada.");
+     }
+
+     return Ok(rp);
+ }
     }
 }
+
