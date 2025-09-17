@@ -15,6 +15,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 var app = builder.Build();
 
+app.UseStaticFiles(); // Permite o acesso a arquivos estáticos (ex: imagens, CSS, JS)
+
 // Configure the HTTP request pipeline.
     app.UseSwagger();
     app.UseSwaggerUI();
@@ -26,4 +28,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
 
