@@ -42,5 +42,23 @@ namespace DBheartzAPI.Controllers
               );
             return Ok("Anexo deletado do banco");
         }
+
+           [HttpGet("buscar-anexo/{id}")]
+   public async Task<ActionResult<IEnumerable<Anexo>>> BuscarAnexo(int id)
+   {
+       var sql = "SELECT * FROM anexo WHERE codanexo = {0}";
+
+       var rp = await _context.Anexos
+           .FromSqlRaw(sql,id)
+           .AsNoTracking()
+           .FirstOrDefaultAsync();
+       if (rp == null)
+       {
+           return NotFound("Anexo não encontrado.");
+       }
+
+       return Ok(rp);
+   }
     }
 }
+
