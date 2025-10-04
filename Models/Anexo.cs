@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Threading.Tasks;
 
 namespace DBheartzAPI.Models
@@ -18,4 +19,5 @@ namespace DBheartzAPI.Models
         public string Url { get; set; }
     }
 }
+
 
