@@ -42,5 +42,23 @@ namespace DBheartzAPI.Controllers
             return Ok("Mensagem de chat deletada do banco");
         }
 
+   [HttpGet("buscar-mensagemchat/{id}")]
+   public async Task<ActionResult<IEnumerable<MensagemChat>>> BuscarMensagemChat(int id)
+   {
+       var sql = "SELECT * FROM mensagem_chat WHERE codmensagemchat = {0}";
+
+       var rp = await _context.MensagemChats
+           .FromSqlRaw(sql,id)
+           .AsNoTracking()
+           .FirstOrDefaultAsync();
+       if (rp == null)
+       {
+           return NotFound("Mensagem de chat não encontrada.");
+       }
+
+       return Ok(rp);
+   }
+    
     }
 }
+
