@@ -95,8 +95,15 @@ namespace DBheartzAPI.Controllers
 
      return Ok(art);
  }
+    [HttpGet("count")]
+   public async Task<ActionResult<int>> GetTotalArtistas()
+   {
+       int total = await _context.Artistas.CountAsync();
+       return Ok(total);
+   }
     }
 }
+
 
 
 
