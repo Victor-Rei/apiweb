@@ -68,6 +68,15 @@ public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarComunidade(int id
 
     return Ok(com);
 }
+ // GET: api/comunidades
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Comunidade>>> GetComunidades()
+    {
+        var comunidades = await _context.Comunidades.ToListAsync();
+        return Ok(comunidades);
+    }
+
     }
 }
+
 
