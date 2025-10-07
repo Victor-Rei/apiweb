@@ -103,8 +103,21 @@ namespace DBheartzAPI.Controllers
 .CountAsync();
        return Ok(count);
    }
+     [HttpGet("buscar-artista-por-musica/{id}")]
+  public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarArtistaPorMusica(int id)
+  {
+      var art = await _context.Set<Artista>().FromSqlRaw("SELECT * FROM artista_grupo WHERE CodArtista = (SELECT codartista FROM album WHERE codalbum = (SELECT codalbum FROM musica WHERE codmusica = {0}) )", id).FirstOrDefaultAsync();
+
+      if (art == null)
+      {
+          return NotFound("Artista não encontrado.");
+      }
+
+      return Ok(art);
+  }
     }
 }
+
 
 
 
