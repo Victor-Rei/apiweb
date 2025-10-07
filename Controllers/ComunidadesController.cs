@@ -56,6 +56,18 @@ namespace DBheartzAPI.Controllers
             );
             return Ok("Comunidade deletada no banco.");
         }
+    [HttpGet("buscar-comunidade/{id}")]
+public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarComunidade(int id)
+{
+    var com = await _context.Set<Comunidade>().FromSqlRaw("SELECT * FROM comunidade WHERE codcomunidade = {0}", id).FirstOrDefaultAsync();
 
+    if (com == null)
+    {
+        return NotFound("Comunidade não encontrada.");
+    }
+
+    return Ok(com);
+}
     }
 }
+
