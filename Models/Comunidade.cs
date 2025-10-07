@@ -10,6 +10,8 @@ namespace DBheartzAPI.Models
         public int CodFunc { get; set; }
         public string Nome { get; set; }
         public string Descricao { get; set; }
+         public string Foto { get; set; }
         public DateOnly DataCriacao { get; set; }
     }
 }
+
