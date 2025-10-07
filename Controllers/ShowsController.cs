@@ -85,8 +85,17 @@ namespace DBheartzAPI.Controllers
 
         return Ok(show);
     }
+       [HttpGet("count")]
+   public async Task<ActionResult<int>> GetTotalShows()
+   {
+       int count = await _context.Shows
+.FromSqlRaw("SELECT * FROM show") // precisa retornar entidades
+.CountAsync();
+       return Ok(count);
+   }
     }
 }
+
 
 
 
