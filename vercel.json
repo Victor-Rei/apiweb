@@ -2,14 +2,19 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/**/*.cs",
-      "use": "@vercel/dotnet"
+      "src": "DBheartzAPI.csproj",  // Arquivo do projeto .NET
+      "use": "@vercel/dotnet"       // Usando o runtime do Vercel para .NET
     }
   ],
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "/api/$1.cs"
+      "dest": "/$1.cshtml"  // Mapeamento para os controllers
     }
-  ]
+  ],
+  "env": {
+    "ASPNETCORE_ENVIRONMENT": "Production",
+    "DATABASE_URL": ""Data Source=SQL1004.site4now.net;Initial Catalog=db_abd6e7_dbheartz;User Id=db_abd6e7_dbheartz_admin;Password=YOUR_DB_PASSWORD
+"  // Defina suas variáveis de ambiente, se necessário
+  }
 }
