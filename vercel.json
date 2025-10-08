@@ -2,21 +2,12 @@
   "version": 2,
   "builds": [
     {
-      "src": "DBheartzAPI.csproj",  
-      "use": "@vercel/dotnet"       
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/$1.cshtml"  
+      "src": "Dockerfile",  
+      "use": "@vercel/docker" 
     }
   ],
   "env": {
     "ASPNETCORE_ENVIRONMENT": "Production",
-    "DATABASE_URL": "Data Source=SQL1004.site4now.net;Initial Catalog=db_abd6e7_dbheartz;User Id=db_abd6e7_dbheartz_admin;Password=YOUR_DB_PASSWORD"  
+    "DATABASE_URL": "Data Source=SQL1004.site4now.net;Initial Catalog=db_abd6e7_dbheartz;User Id=db_abd6e7_dbheartz_admin;Password=YOUR_DB_PASSWORD"
   }
 }
-
-
-
