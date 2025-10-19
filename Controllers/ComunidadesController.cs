@@ -75,8 +75,16 @@ public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarComunidade(int id
         var comunidades = await _context.Comunidades.ToListAsync();
         return Ok(comunidades);
     }
-
+   [HttpGet("count")]
+   public async Task<ActionResult<int>> GetTotalComunidades()
+   {
+       int count = await _context.Comunidades
+.FromSqlRaw("SELECT * FROM comunidade") // precisa retornar entidades
+.CountAsync();
+       return Ok(count);
+   }
     }
 }
+
 
 
