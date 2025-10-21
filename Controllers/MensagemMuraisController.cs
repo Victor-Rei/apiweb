@@ -36,5 +36,18 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Mensagem de mural deletada do banco");
         }
+          [HttpGet("buscar-mensagemmural/{id}")]
+  public async Task<ActionResult<IEnumerable<MensagemMural>>> BuscarMensagemMural(int id)
+  {
+      var com = await _context.Set<MensagemMural>().FromSqlRaw("SELECT * FROM mensagem_mural WHERE codmensagemmural = {0}", id).FirstOrDefaultAsync();
+
+      if (com == null)
+      {
+          return NotFound("Mensagem de mural não encontrada.");
+      }
+
+      return Ok(com);
+  }
     }
 }
+
