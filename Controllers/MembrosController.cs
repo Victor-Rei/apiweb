@@ -39,5 +39,27 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Membro deletado do banco.");
         }
+          [HttpGet("comunidades-por-usuario/{codUsu}")]
+  public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarComunidadesPorUsuario(int codUsu)
+  {
+      var sql = @"
+  SELECT c.*
+  FROM membro m
+  INNER JOIN comunidade c ON m.codcomunidade = c.codcomunidade
+  WHERE m.codusuario = {0}";
+
+      var comunidades = await _context.Comunidades
+          .FromSqlRaw(sql, codUsu)
+          .AsNoTracking()
+          .ToListAsync();
+
+      if (comunidades == null || comunidades.Count == 0)
+      {
+          return NotFound("O usuário não participa de nenhuma comunidade.");
+      }
+
+      return Ok(comunidades);
+  }
     }
 }
+
