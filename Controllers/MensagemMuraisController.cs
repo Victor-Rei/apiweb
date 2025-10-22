@@ -39,7 +39,7 @@ namespace DBheartzAPI.Controllers
           [HttpGet("buscar-mensagemmural/{id}")]
   public async Task<ActionResult<IEnumerable<MensagemMural>>> BuscarMensagemMural(int id)
   {
-      var com = await _context.Set<MensagemMural>().FromSqlRaw("SELECT * FROM mensagem_mural WHERE codmensagemmural = {0}", id).FirstOrDefaultAsync();
+    
 
       if (com == null)
       {
@@ -48,6 +48,30 @@ namespace DBheartzAPI.Controllers
 
       return Ok(com);
   }
+         [HttpGet("buscar-mensagemmural2/{id}")]
+       public async Task<ActionResult<IEnumerable<MensagemMural>>> BuscarMensagemMural2(int id)
+       {
+           // var com = await _context.Set<MensagemMural>().FromSqlRaw("SELECT * FROM mensagem_mural WHERE codmural = (SELECT codmural FROM mural WHERE codartista = {0})", id).FirstOrDefaultAsync();
+
+           var sql = @"
+       SELECT m.*
+       FROM mensagem_mural m
+       INNER JOIN mural c ON m.codmural = c.codmural
+       WHERE c.codartista = {0}";
+
+           var com = await _context.MensagemMurais
+               .FromSqlRaw(sql, id)
+               .AsNoTracking()
+               .ToListAsync();
+
+           if (com == null)
+           {
+               return NotFound("Mensagem de mural não encontrada.");
+           }
+
+           return Ok(com);
+       }
     }
 }
+
 
