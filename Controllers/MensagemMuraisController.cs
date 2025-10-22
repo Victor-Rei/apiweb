@@ -40,6 +40,7 @@ namespace DBheartzAPI.Controllers
   public async Task<ActionResult<IEnumerable<MensagemMural>>> BuscarMensagemMural(int id)
   {
     
+var com = await _context.Set<MensagemMural>().FromSqlRaw("SELECT * FROM mensagem_mural WHERE codmensagemmural = {0})", id).FirstOrDefaultAsync();
 
       if (com == null)
       {
