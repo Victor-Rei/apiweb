@@ -1,0 +1,46 @@
+﻿using DBheartzAPI.Data;
+using DBheartzAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace DBheartzAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ComentarioMusicasController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+        public ComentarioMusicasController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpPost("inserir-comentariomusica/{codmusica}/{codusu}")]
+        public async Task<IActionResult> InserirComentarioMusica(ComentarioMusica dto, int codmusica, int codusu)
+        {
+            var codParam = new SqlParameter("@codMusica", codmusica);
+            var codusuParam = new SqlParameter("@codusu", codusu);
+            var conteudoParam = new SqlParameter("@conteudo", dto.Conteudo);
+            var avalParam = new SqlParameter("@aval", dto.Avaliacao);
+
+          
+            await _context.Database.ExecuteSqlRawAsync(
+                "INSERT INTO comentario_musica(codusuario,codmusica,conteudo,avaliacao) VALUES (@codusu,@codMusica,@conteudo,@aval)",
+                codusuParam, codParam, conteudoParam, avalParam
+              );
+            return Ok("Mensagem de álbum inserida no banco");
+        }
+        [HttpDelete("deletar-comentarioMusica/{codmen}")]
+        public async Task<IActionResult> DeletarComentarioMusica(int codmen)
+        {
+            var codParam = new SqlParameter("@codmensagem", codmen);
+            await _context.Database.ExecuteSqlRawAsync(
+                "EXEC deletarComentarioMusica @codmensagem",
+                codParam
+              );
+            return Ok("Mensagem de álbum deletada do banco");
+        }
+    }
+}
