@@ -41,5 +41,18 @@ namespace DBheartzAPI.Controllers
               );
             return Ok("Mensagem de álbum deletada do banco");
         }
+         [HttpGet("buscar-comentarioalbum/{id}")]
+ public async Task<ActionResult<IEnumerable<ComentarioAlbum>>> BuscarComentarioalbum(int id)
+ {
+     var art = await _context.Set<ComentarioAlbum>().FromSqlRaw("SELECT * FROM comentario_album WHERE codcomentarioalbum = {0}", id).FirstOrDefaultAsync();
+
+     if (art == null)
+     {
+         return NotFound("Comentário de álbum não encontrado.");
+     }
+
+     return Ok(art);
+ }
     }
 }
+
