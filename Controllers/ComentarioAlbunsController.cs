@@ -53,6 +53,19 @@ namespace DBheartzAPI.Controllers
 
      return Ok(art);
  }
+  [HttpGet("buscar-comentarioalbum/{id}/{codalbum}")]
+ public async Task<ActionResult<IEnumerable<ComentarioAlbum>>> BuscarComentarioalbumPorUsuario(int id, int codalbum)
+ {
+     var art = await _context.Set<ComentarioAlbum>().FromSqlRaw("SELECT * FROM comentario_album WHERE codusuario = {0} AND codalbum = {1}", id,codalbum).FirstOrDefaultAsync();
+
+     if (art == null)
+     {
+         return NotFound("Comentário de álbum não encontrado.");
+     }
+
+     return Ok(art);
+ }
     }
 }
+
 
