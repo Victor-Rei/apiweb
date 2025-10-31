@@ -60,6 +60,28 @@ namespace DBheartzAPI.Controllers
 
       return Ok(comunidades);
   }
+       [HttpGet("usuario-por-comunidades/{codUsu}")]
+     public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarUsuarioPorComunidade(int codUsu)
+     {
+         var sql = @"
+     SELECT c.*
+     FROM membro m
+     INNER JOIN usuario c ON m.codusuario = c.codusuario
+     WHERE m.codcomunidade = {0}";
+
+         var comunidades = await _context.Usuarios
+             .FromSqlRaw(sql, codUsu)
+             .AsNoTracking()
+             .ToListAsync();
+
+         if (comunidades == null || comunidades.Count == 0)
+         {
+             return NotFound("A comunidade não possui nenhum usuário.");
+         }
+
+         return Ok(comunidades);
+     }
     }
 }
+
 
