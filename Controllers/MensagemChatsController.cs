@@ -58,7 +58,31 @@ namespace DBheartzAPI.Controllers
 
        return Ok(rp);
    }
-    
+     [HttpGet("buscar-mensagemchat2/{id}")]
+ public async Task<ActionResult<IEnumerable<MensagemMural>>> BuscarMensagemChat2(int id)
+ {
+     // var com = await _context.Set<MensagemMural>().FromSqlRaw("SELECT * FROM mensagem_mural WHERE codmural = (SELECT codmural FROM mural WHERE codartista = {0})", id).FirstOrDefaultAsync();
+
+     var sql = @"
+ SELECT m.*
+ FROM mensagem_chat m
+ INNER JOIN chat c ON m.codchat = c.codchat
+ INNER JOIN comunidade d ON d.codcomunidade = c.codcomunidade
+ WHERE d.codcomunidade = {0}";
+
+     var com = await _context.MensagemChats
+         .FromSqlRaw(sql, id)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (com == null)
+     {
+         return NotFound("Mensagens de chat não encontrada.");
+     }
+
+     return Ok(com);
+ }
     }
 }
+
 
