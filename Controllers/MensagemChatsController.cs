@@ -96,7 +96,7 @@ namespace DBheartzAPI.Controllers
      var com = await _context.MensagemChats
          .FromSqlRaw(sql, id)
          .AsNoTracking()
-         .ToListAsync();
+         .FirstOrDefaultAsync();
 
      if (com == null)
      {
@@ -107,6 +107,7 @@ namespace DBheartzAPI.Controllers
  }
     }
 }
+
 
 
 
