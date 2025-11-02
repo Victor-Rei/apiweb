@@ -82,7 +82,31 @@ namespace DBheartzAPI.Controllers
 
      return Ok(com);
  }
+  [HttpGet("buscar-ultimamensagemchat/{id}")]
+ public async Task<ActionResult<IEnumerable<MensagemMural>>> BuscarUltimaMensagemChat(int id)
+ {
+     var sql = @"
+ SELECT TOP 1 m.*
+ FROM mensagem_chat m
+ INNER JOIN chat c ON m.codchat = c.codchat
+ INNER JOIN comunidade d ON d.codcomunidade = c.codcomunidade
+ WHERE d.codcomunidade = {0}
+ ORDER BY codmensagemchat DESC";
+
+     var com = await _context.MensagemChats
+         .FromSqlRaw(sql, id)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (com == null)
+     {
+         return NotFound("Mensagens de chat não encontrada.");
+     }
+
+     return Ok(com);
+ }
     }
 }
+
 
 
