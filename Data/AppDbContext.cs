@@ -43,6 +43,7 @@ namespace DBheartzAPI.Data
         public DbSet<ShowFavorito> ShowFavoritos { get; set; }
         public DbSet<MusicaFavorito> MusicaFavoritos { get; set; }
          public DbSet<ComentarioMusica> ComentarioMusicas { get; set; }
+        public DbSet<BloquearUsuario> BloquearUsuarios { get; set; }
         public DbSet<UsuarioDTO> UsuarioDTO { get; set; } // Só pra poder mapear
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -71,10 +72,12 @@ namespace DBheartzAPI.Data
             modelBuilder.Entity<RespostaUsuario>().HasKey(op => new { op.CodUsuario, op.CodPergunta });
             modelBuilder.Entity<ShowFavorito>().HasKey(op => new { op.CodUsuario, op.CodShow });
             modelBuilder.Entity<MusicaFavorito>().HasKey(op => new { op.CodUsuario, op.CodMusica });
+            modelBuilder.Entity<BloquearUsuario>().HasKey(op => new { op.CodBloqueador, op.CodBloqueado });
             base.OnModelCreating(modelBuilder);
         }
     }
 }
+
 
 
 
