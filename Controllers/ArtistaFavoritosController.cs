@@ -38,7 +38,29 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Artista Favorito deletado do banco.");
         }
+            [HttpGet("buscar-artistafavorito/{codUsu}")]
+    public async Task<ActionResult<IEnumerable<ArtistaFavorito>>> BuscarArtistaFavorito(int codUsu)
+    {
+        var sql = @"
+    SELECT m.*
+    FROM artista_favorito m
+    WHERE m.codusuario = {0}";
+
+        var comunidades = await _context.ArtistaFavoritos
+            .FromSqlRaw(sql, codUsu)
+            .AsNoTracking()
+            .ToListAsync();
+
+        if (comunidades == null || comunidades.Count == 0)
+        {
+            return NotFound("O usuário não favoritou nenhum artista.");
+        }
+
+        return Ok(comunidades);
+    }
+
 
     }
 
 }
+
