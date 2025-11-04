@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using DBheartzAPI.Models;
 
 
 namespace DBheartzAPI.Controllers
@@ -59,5 +60,6 @@ namespace DBheartzAPI.Controllers
  }
     }
 }
+
 
 
