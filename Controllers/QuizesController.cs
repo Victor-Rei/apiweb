@@ -99,7 +99,27 @@ namespace DBheartzAPI.Controllers
 
      return Ok(qz);
  }
+  [HttpGet("buscar-todosquiz")]
+ public async Task<ActionResult<IEnumerable<Quiz>>> BuscarTodosQuiz()
+ {
+     var sql = @"
+ SELECT m.*
+ FROM quiz m";
+
+     var comunidades = await _context.Quizes
+         .FromSqlRaw(sql)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Quizes n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
 
 
