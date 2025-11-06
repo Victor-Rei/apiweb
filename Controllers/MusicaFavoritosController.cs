@@ -1,4 +1,5 @@
 ﻿using DBheartzAPI.Data;
+using DBheartzAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -37,5 +38,26 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Registro de usuário favoritando uma musica deletado do banco.");
         }
+         [HttpGet("buscar-musicafavorito/{codUsu}")]
+ public async Task<ActionResult<IEnumerable<MusicaFavorito>>> BuscarMusicaFavorito(int codUsu)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM musica_favorito m
+ WHERE m.codusuario = {0}";
+
+     var comunidades = await _context.MusicaFavoritos
+         .FromSqlRaw(sql, codUsu)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("O usuário não favoritou nenhuma música.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
