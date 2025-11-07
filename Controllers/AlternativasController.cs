@@ -62,15 +62,16 @@ namespace DBheartzAPI.Controllers
 
      return Ok(alt);
  }
-       [HttpGet("buscar-todosalternativa")]
-      public async Task<ActionResult<IEnumerable<Alternativa>>> BuscarTodosAlternativa()
+       [HttpGet("buscar-todosalternativa/{codalternativa}")]
+      public async Task<ActionResult<IEnumerable<Alternativa>>> BuscarTodosAlternativa(int codalternativa)
       {
           var sql = @"
       SELECT m.*
-      FROM alternativa m";
+      FROM alternativa m
+      WHERE codpergunta = {0}";
 
           var comunidades = await _context.Alternativas
-              .FromSqlRaw(sql)
+              .FromSqlRaw(sql,codalternativa)
               .AsNoTracking()
               .ToListAsync();
 
@@ -83,5 +84,6 @@ namespace DBheartzAPI.Controllers
       }
     }
 }
+
 
 
