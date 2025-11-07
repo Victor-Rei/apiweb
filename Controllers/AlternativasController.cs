@@ -62,6 +62,26 @@ namespace DBheartzAPI.Controllers
 
      return Ok(alt);
  }
+       [HttpGet("buscar-todosalternativa")]
+      public async Task<ActionResult<IEnumerable<Alternativa>>> BuscarTodosAlternativa()
+      {
+          var sql = @"
+      SELECT m.*
+      FROM alternativa m";
+
+          var comunidades = await _context.Alternativas
+              .FromSqlRaw(sql)
+              .AsNoTracking()
+              .ToListAsync();
+
+          if (comunidades == null || comunidades.Count == 0)
+          {
+              return NotFound("Alternativas n existem.");
+          }
+
+          return Ok(comunidades);
+      }
     }
 }
+
 
