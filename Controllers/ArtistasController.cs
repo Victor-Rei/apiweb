@@ -116,7 +116,7 @@ namespace DBheartzAPI.Controllers
       return Ok(art);
   }
       [HttpGet("buscar-todosartista")]
-    public async Task<ActionResult<IEnumerable<Artista>>> BuscarTodosArtista()
+    public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarTodosArtista()
     {
         var sql = @"
     SELECT m.*
@@ -136,6 +136,7 @@ namespace DBheartzAPI.Controllers
     }
     }
 }
+
 
 
 
