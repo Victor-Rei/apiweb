@@ -115,27 +115,40 @@ namespace DBheartzAPI.Controllers
 
       return Ok(art);
   }
-      [HttpGet("buscar-todosartista")]
-    public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarTodosArtista()
+[HttpGet("buscar-todosartista")]
+public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarTodosArtista()
+{
+    var sql = @"SELECT * FROM artista_grupo";
+
+    var artistas = await _context.Artistas
+        .FromSqlRaw(sql)
+        .AsNoTracking()
+        .ToListAsync();
+
+    if (artistas == null || artistas.Count == 0)
     {
-        var sql = @"
-    SELECT m.*
-    FROM artista_grupo m";
-
-        var comunidades = await _context.Artistas
-            .FromSqlRaw(sql)
-            .AsNoTracking()
-            .ToListAsync();
-
-        if (comunidades == null || comunidades.Count == 0)
-        {
-            return NotFound("Artistaes n existem.");
-        }
-
-        return Ok(comunidades);
+        return NotFound("Nenhum artista encontrado.");
     }
+
+    var artistasDto = artistas.Select(a => new ArtistaDTO
+    {
+        CodArtista = a.CodArtista,
+        Nome = a.Nome,
+        Email = a.Email,
+        GeneroMusical = a.GeneroMusical,
+        Descricao = a.Descricao,
+        Foto = a.Foto,
+        Produtora = a.Produtora,
+        DataCriacao = a.DataCriacao,
+        Avaliacao = a.Avaliacao
+    });
+
+    return Ok(artistasDto);
+}
+
     }
 }
+
 
 
 
