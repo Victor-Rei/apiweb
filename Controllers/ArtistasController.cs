@@ -116,7 +116,7 @@ namespace DBheartzAPI.Controllers
       return Ok(art);
   }
 [HttpGet("buscar-todosartista")]
-public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarTodosArtista()
+public async Task<ActionResult<IEnumerable<Artista>>> BuscarTodosArtista()
 {
      var comunidades = await _context.Set<Artista>().FromSqlRaw("SELECT * FROM artista_grupo").AsNoTracking().ToListAsync();
  if (comunidades == null || comunidades.Count == 0)
@@ -129,6 +129,7 @@ public async Task<ActionResult<IEnumerable<ArtistaDTO>>> BuscarTodosArtista()
 
     }
 }
+
 
 
 
