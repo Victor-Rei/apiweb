@@ -97,7 +97,27 @@ namespace DBheartzAPI.Controllers
 .CountAsync();
        return Ok(count);
    }
+    [HttpGet("buscar-todosmusica")]
+ public async Task<ActionResult<IEnumerable<Musica>>> BuscarTodosMusica()
+ {
+     var sql = @"
+ SELECT m.*
+ FROM musica m";
+
+     var comunidades = await _context.Musicas
+         .FromSqlRaw(sql)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Músicas n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
 
 
