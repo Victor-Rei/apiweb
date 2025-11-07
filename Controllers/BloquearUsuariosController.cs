@@ -1,4 +1,5 @@
 ﻿using DBheartzAPI.Data;
+using DBheartzAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -26,5 +27,26 @@ namespace DBheartzAPI.Controllers
             return Ok("Registro de usuário bloqueando outro inserido no banco.");
         }
 
+     [HttpGet("buscar-bloqueio/{id}")]
+ public async Task<ActionResult<IEnumerable<BloquearUsuario>>> BuscarBloqueio(int id)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM bloquear_usuario m
+ WHERE m.codbloqueador = {0}";
+
+     var com = await _context.BloquearUsuarios
+         .FromSqlRaw(sql, id)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (com == null)
+     {
+         return NotFound("Bloqueio não encontrado.");
+     }
+
+     return Ok(com);
+ }
     }
 }
+
