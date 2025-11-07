@@ -115,8 +115,28 @@ namespace DBheartzAPI.Controllers
 
       return Ok(art);
   }
+      [HttpGet("buscar-todosartista")]
+    public async Task<ActionResult<IEnumerable<Artista>>> BuscarTodosArtista()
+    {
+        var sql = @"
+    SELECT m.*
+    FROM artista_grupo m";
+
+        var comunidades = await _context.Artistas
+            .FromSqlRaw(sql)
+            .AsNoTracking()
+            .ToListAsync();
+
+        if (comunidades == null || comunidades.Count == 0)
+        {
+            return NotFound("Artistaes n existem.");
+        }
+
+        return Ok(comunidades);
+    }
     }
 }
+
 
 
 
