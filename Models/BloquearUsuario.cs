@@ -4,6 +4,7 @@
     {
         public int CodBloqueado { get; set; }
         public int CodBloqueador { get; set; }
-        public DateOnly DataBloqueio { get; set; }
+        public DateTime DataBloqueio { get; set; }
     }
 }
+
