@@ -20,12 +20,13 @@ namespace DBheartzAPI.Models
         public string GeneroMusical { get; set; }
         public decimal Avaliacao { get; set; }
         public string Foto { get; set; }
-        public string Produtora { get; set;}
+        public string? Produtora { get; set;}
         public DateOnly DataCriacao { get; set; }
         public byte[] Senha { get; set; }
 
     }
 }
+
 
 
 
