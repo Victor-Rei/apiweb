@@ -10,8 +10,8 @@ namespace DBheartzAPI.Models
         public string Local { get; set; }
         public string Horario { get; set; }
         public string Descricao { get; set; }
-        public DateOnly DataCriacao { get; set; }
         public DateOnly DataShow { get; set; }
         public string Foto { get; set; }
     }
 }
+
