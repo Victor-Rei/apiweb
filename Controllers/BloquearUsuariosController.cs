@@ -47,6 +47,18 @@ namespace DBheartzAPI.Controllers
 
      return Ok(com);
  }
+    [HttpDelete("deletar-bloquearusuario/{codbloqueado}/{codbloqueador}")]
+   public async Task<IActionResult> deletarBloqueio(int codbloqueado, int codbloqueador)
+   {
+       var codbloqueadoParam = new SqlParameter("@codbloqueado", codbloqueado);
+       var codbloqueadorParam = new SqlParameter("@codbloqueador", codbloqueador);
+       await _context.Database.ExecuteSqlRawAsync(
+           "DELETE FROM bloquear_usuario WHERE codbloqueador = @codbloqueador AND codbloqueado  = @codbloqueado",
+           codbloqueadorParam, codbloqueadoParam
+           );
+       return Ok("Registro de usuário bloqueando outro deletado no banco.");
+   }
     }
 }
+
 
