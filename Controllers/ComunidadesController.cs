@@ -83,8 +83,28 @@ public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarComunidade(int id
 .CountAsync();
        return Ok(count);
    }
+    [HttpGet("buscar-todoscomunidade")]
+ public async Task<ActionResult<IEnumerable<Comunidade>>> BuscarTodosComunidade()
+ {
+     var sql = @"
+ SELECT m.*
+ FROM Comunidade m";
+
+     var comunidades = await _context.Comunidades
+         .FromSqlRaw(sql)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Comunidades n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
 
 
 
