@@ -82,8 +82,28 @@ namespace DBheartzAPI.Controllers
 
           return Ok(comunidades);
       }
+        [HttpGet("buscar-alternativacorreta/{codper}")]
+  public async Task<ActionResult<IEnumerable<Alternativa>>> BuscarAlternativaCorreta(int codper)
+  {
+      var sql = @"
+  SELECT m.*
+  FROM alternativa m
+  WHERE codpergunta = {0} AND correta = 1";
+
+      var alternativas = await _context.Alternativas
+          .FromSqlRaw(sql,codper)
+          .FirstOrDefaultAsync();
+
+      if (alternativas == null)
+      {
+          return NotFound("alternativas n existem.");
+      }
+
+      return Ok(alternativas);
+  }
     }
 }
+
 
 
 
