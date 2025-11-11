@@ -54,6 +54,27 @@ namespace DBheartzAPI.Controllers
 
        return Ok(art);
    }
+   [HttpGet("buscar-todoscomentariomusica/{codmusica}")]
+public async Task<ActionResult<IEnumerable<ComentarioMusica>>> BuscarTodosComentarioMusica(int codmusica)
+{
+    var sql = @"
+SELECT m.*
+FROM Comentario_musica m
+WHERE codmusica = {0}";
+
+    var comunidades = await _context.ComentarioMusicas
+        .FromSqlRaw(sql, codmusica)
+        .AsNoTracking()
+        .ToListAsync();
+
+    if (comunidades == null || comunidades.Count == 0)
+    {
+        return NotFound("Comentário de músicas n existem.");
+    }
+
+    return Ok(comunidades);
+}
     }
 }
+
 
