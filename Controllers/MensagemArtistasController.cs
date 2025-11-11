@@ -46,5 +46,26 @@ namespace DBheartzAPI.Controllers
               );
             return Ok("Mensagem de artista deletada do banco");
         }
+         [HttpGet("buscar-todosmensagemartista/{codmen}")]
+ public async Task<ActionResult<IEnumerable<MensagemArtista>>> BuscarTodosMensagemArtista(int codmen)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM mensagem_artista m
+ WHERE codartista = {0}";
+
+     var comunidades = await _context.MensagemArtistas
+         .FromSqlRaw(sql, codmen)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Mensagem de artistas n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
