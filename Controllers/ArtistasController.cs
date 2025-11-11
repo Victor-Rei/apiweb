@@ -126,9 +126,47 @@ public async Task<ActionResult<IEnumerable<Artista>>> BuscarTodosArtista()
 
  return Ok(comunidades);
 }
+[HttpPost("logarArtista")]
+public async Task<ActionResult> LogarArtista([FromBody] ArtistaDTO dto)
+{
+    using var command = _context.Database.GetDbConnection().CreateCommand();
+    command.CommandText = "logarArtista";
+    command.CommandType = System.Data.CommandType.StoredProcedure;
 
+    var nomeParam = command.CreateParameter();
+    nomeParam.ParameterName = "@email";
+    nomeParam.Value = dto.Email ?? (object)DBNull.Value;
+    command.Parameters.Add(nomeParam);
+
+    var senhaParam = command.CreateParameter();
+    senhaParam.ParameterName = "@senha";
+    senhaParam.Value = dto.Senha ?? (object)DBNull.Value;
+    command.Parameters.Add(senhaParam);
+
+    var confirmaParam = command.CreateParameter();
+    confirmaParam.ParameterName = "@confirma";
+    confirmaParam.DbType = System.Data.DbType.Int32;
+    confirmaParam.Direction = System.Data.ParameterDirection.Output;
+    command.Parameters.Add(confirmaParam);
+
+    await _context.Database.OpenConnectionAsync();
+
+    try
+    {
+        await command.ExecuteNonQueryAsync();
+
+        int confirma = (int)(confirmaParam.Value ?? 0);
+
+        return Ok(confirma); // Retorna 1 para sucesso, 0 para falha
+    }
+    finally
+    {
+        await _context.Database.CloseConnectionAsync();
     }
 }
+    }
+}
+
 
 
 
