@@ -36,5 +36,22 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Registro de usuário seguindo outro usuário deletado do banco.");
         }
+          [HttpPost("verificar-seguidorusuario/{codseguidor}/{codseguido}")]
+  public async Task<IActionResult> VerificarSeguidorUsuario(int codseguidor, int codseguido)
+  {
+      var sql = @"
+  SELECT CASE WHEN EXISTS (
+      SELECT 1 FROM seguidor_usuario 
+      WHERE codseguidor = @codseguidor AND codseguido = @codseguido
+  ) THEN 1 ELSE 0 END AS Value";
+
+      var resultado = await _context.Database.SqlQueryRaw<int>(sql,
+          new SqlParameter("@codseguidor", codseguidor),
+          new SqlParameter("@codseguido", codseguido)
+      ).FirstAsync();
+
+      return Ok(new { segue = resultado == 1 });
+  }
     }
 }
+
