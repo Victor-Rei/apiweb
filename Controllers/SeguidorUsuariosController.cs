@@ -61,7 +61,17 @@ namespace DBheartzAPI.Controllers
 .CountAsync();
        return Ok(count);
    }
+      [HttpGet("count-seguido/{codseguidor}")]
+   public async Task<ActionResult<int>> CountSeguido(int codseguidor)
+   {
+       SqlParameter codseguidorParam = new SqlParameter("@codseguidor", codseguidor);
+       int count = await _context.SeguidorUsuarios
+.FromSqlRaw("SELECT * FROM seguidor_usuario WHERE codseguidor = @codseguidor", codseguidorParam) // precisa retornar entidades
+.CountAsync();
+       return Ok(count);
+   }
     }
 }
+
 
 
