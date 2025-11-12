@@ -36,5 +36,26 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Curtida de mensagem de álbum deletada do banco.");
         }
+         [HttpGet("buscar-todoscurtidacomentarioalbum/{codcomentarioalbum}")]
+ public async Task<ActionResult<IEnumerable<CurtidaComentarioAlbum>>> BuscarTodosComentarioalbum(int codcomentarioalbum)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM curtida_comentario_album m
+ WHERE codcomentarioalbum = {0}";
+
+     var comunidades = await _context.CurtidaComentarioAlbuns
+         .FromSqlRaw(sql, codcomentarioalbum)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Curtida de comentário de álbuns n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
