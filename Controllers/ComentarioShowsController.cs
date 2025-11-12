@@ -76,5 +76,27 @@ namespace DBheartzAPI.Controllers
 
             return Ok(comunidades);
         }
+         [HttpGet("buscar-todoscomentarioshowporusuario/{codusu}")]
+ public async Task<ActionResult<IEnumerable<ComentarioShow>>> BuscarTodosComentarioShowPorUsuario(int codusu)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM Comentario_Show m
+ WHERE codusuario = {0}";
+
+     var comunidades = await _context.ComentarioShows
+         .FromSqlRaw(sql, codusu)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Comentário de shows n existem.");
+     }
+
+     return Ok(comunidades);
+ }
+
     }
 }
+
