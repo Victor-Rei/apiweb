@@ -42,9 +42,10 @@ namespace DBheartzAPI.Data
         public DbSet<RespostaUsuario> RespostaUsuarios { get; set; }
         public DbSet<ShowFavorito> ShowFavoritos { get; set; }
         public DbSet<MusicaFavorito> MusicaFavoritos { get; set; }
-         public DbSet<ComentarioMusica> ComentarioMusicas { get; set; }
+        public DbSet<ComentarioMusica> ComentarioMusicas { get; set; }
         public DbSet<BloquearUsuario> BloquearUsuarios { get; set; }
-         public DbSet<ComentarioShow> ComentarioShows { get; set; }
+        public DbSet<ComentarioShow> ComentarioShows { get; set; }
+        public DbSet<CurtidaComentarioShow> CurtidaComentarioShows { get; set; }
         public DbSet<UsuarioDTO> UsuarioDTO { get; set; } // Só pra poder mapear
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -78,6 +79,7 @@ namespace DBheartzAPI.Data
         }
     }
 }
+
 
 
 
