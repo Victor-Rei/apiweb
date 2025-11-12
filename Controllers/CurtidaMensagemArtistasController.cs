@@ -1,4 +1,5 @@
 ﻿using DBheartzAPI.Data;
+using DBheartzAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -40,5 +41,26 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Curtida de mensagem de artista deletada do banco.");
         }
+         [HttpGet("buscar-todoscurtidamensagemartista/{codmensagemartista}")]
+ public async Task<ActionResult<IEnumerable<CurtidaMensagemArtista>>> BuscarTodosMensagemArtista(int codmensagemartista)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM curtida_mensagem_artista m
+ WHERE codmensagemartista = {0}";
+
+     var comunidades = await _context.CurtidaMensagemArtistas
+         .FromSqlRaw(sql, codmensagemartista)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Curtida de comentário de artistas n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
