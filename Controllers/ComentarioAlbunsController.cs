@@ -85,7 +85,7 @@ namespace DBheartzAPI.Controllers
 
       return Ok(comunidades);
   }
-  [HttpGet("buscar-todoscomentarioalbum/{codusu}")]
+  [HttpGet("buscar-todoscomentarioalbumporusuario/{codusu}")]
 public async Task<ActionResult<IEnumerable<ComentarioAlbum>>> BuscarTodosComentarioAlbumPorUsuario(int codusu)
 {
     var sql = @"
@@ -107,6 +107,7 @@ WHERE codusuario = {0}";
 }
     }
 }
+
 
 
 
