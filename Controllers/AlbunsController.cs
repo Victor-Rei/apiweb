@@ -111,8 +111,21 @@ namespace DBheartzAPI.Controllers
 
      return Ok(comunidades);
  }
+   [HttpGet("buscar-album-por-artista/{id}")]
+  public async Task<ActionResult<IEnumerable<Album>>> BuscarArtistaPorMusica(int id)
+  {
+      var art = await _context.Set<Album>().FromSqlRaw("SELECT * FROM album WHERE Codartista = {0}", id).FirstOrDefaultAsync();
+
+      if (art == null)
+      {
+          return NotFound("Álbum não encontrado.");
+      }
+
+      return Ok(art);
+  }
     }
 }
+
 
 
 
