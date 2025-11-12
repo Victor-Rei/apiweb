@@ -66,6 +66,28 @@ namespace DBheartzAPI.Controllers
 
      return Ok(comunidades);
  }
+  [HttpGet("buscar-todosmensagemartistaporusuario/{codusu}")]
+ public async Task<ActionResult<IEnumerable<MensagemArtista>>> BuscarTodosMensagemArtistaPorUsuario(int codusu)
+ {
+     var sql = @"
+ SELECT m.*
+ FROM Mensagem_Artista m
+ WHERE codusuario = {0}";
+
+     var comunidades = await _context.MensagemArtistas
+         .FromSqlRaw(sql, codusu)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Comentário de artistas n existem.");
+     }
+
+     return Ok(comunidades);
+ }
+
     }
 }
+
 
