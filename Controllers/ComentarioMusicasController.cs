@@ -74,7 +74,28 @@ WHERE codmusica = {0}";
 
     return Ok(comunidades);
 }
+[HttpGet("buscar-todoscomentariomusicaporusuario/{codusu}")]
+public async Task<ActionResult<IEnumerable<ComentarioMusica>>> BuscarTodosComentarioMusicaPorUsuario(int codusu)
+{
+    var sql = @"
+SELECT m.*
+FROM Comentario_Musica m
+WHERE codusuario = {0}";
+
+    var comunidades = await _context.ComentarioMusicas
+        .FromSqlRaw(sql, codusu)
+        .AsNoTracking()
+        .ToListAsync();
+
+    if (comunidades == null || comunidades.Count == 0)
+    {
+        return NotFound("Comentário de músicas n existem.");
+    }
+
+    return Ok(comunidades);
+}
     }
 }
+
 
 
