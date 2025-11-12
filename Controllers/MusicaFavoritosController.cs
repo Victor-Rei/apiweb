@@ -58,6 +58,15 @@ namespace DBheartzAPI.Controllers
 
      return Ok(comunidades);
  }
+    [HttpGet("count/{codmusica}")]
+   public async Task<ActionResult<int>> GetTotalMusicaFavoritos(int codmusica)
+   {
+       int count = await _context.MusicaFavoritos
+.FromSqlRaw("SELECT * FROM musica_favorito WHERE codmusica = {0} ", codmusica) // precisa retornar entidades
+.CountAsync();
+       return Ok(count);
+   }
     }
 }
+
 
