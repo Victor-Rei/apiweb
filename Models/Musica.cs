@@ -17,5 +17,8 @@ namespace DBheartzAPI.Models
         public string Letra { get; set; }
         public string Idioma { get; set; }
         public DateOnly DataCriacao { get; set; }
+        public string? FotoCapaAlbum { get; set; }
+
     }
 }
+
