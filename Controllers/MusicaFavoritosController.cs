@@ -66,7 +66,50 @@ namespace DBheartzAPI.Controllers
 .CountAsync();
        return Ok(count);
    }
+    [HttpGet("top3/musicas/{codArtista}")]
+ public async Task<ActionResult<IEnumerable<Musica>>> GetTop3Musicas(int codArtista)
+ {
+     // 1. Script para obter apenas os IDs (códigos) das músicas Top 3
+     // A query ordena as músicas por contagem de favoritos e pega os 3 primeiros IDs.
+     var sqlQuery = @"
+ SELECT TOP 3 M.codMusica
+ FROM Musica M
+ LEFT JOIN musica_favorito MF ON M.codMusica = MF.codMusica
+ LEFT JOIN album a ON a.codalbum = M.codalbum
+ WHERE a.codArtista = {0}
+ GROUP BY M.codMusica
+ ORDER BY COUNT(MF.codMusica) DESC";
+
+     // Executa a query SQL e traz a lista dos IDs mais votados para a memória (C#).
+     var topIds = await _context.Musicas
+         // Nota: O FromSqlRaw é executado no DbSet<Musica> apenas para acessar o banco, 
+         // mas a query retorna apenas codMusica. O Select(m => m.CodMusica) é uma
+         // forma de garantir que estamos extraindo apenas o int.
+         .FromSqlRaw(sqlQuery, codArtista)
+         .Select(m => m.CodMusica)
+         .ToListAsync();
+
+     if (!topIds.Any())
+     {
+         return NotFound("Nenhuma música popular encontrada para este artista.");
+     }
+
+     // 2. Busca os detalhes completos das músicas Top 3 (Sem ordenação no SQL)
+     // O Where(Contains) é traduzido eficientemente para um "WHERE IN (...)" no SQL.
+     var topMusicasNaoOrdenadas = await _context.Musicas
+         .Where(m => topIds.Contains(m.CodMusica))
+         .ToListAsync(); // <-- AVALIAÇÃO DO CLIENTE AQUI! A lista de músicas é carregada para a memória (C#).
+
+     // 3. Ordena os resultados na memória (C#)
+     // Agora podemos usar o IndexOf(), pois estamos usando LINQ to Objects.
+     var topMusicas = topMusicasNaoOrdenadas
+         .OrderBy(m => topIds.IndexOf(m.CodMusica))
+         .ToList();
+
+     return Ok(topMusicas);
+ }
     }
 }
+
 
 
