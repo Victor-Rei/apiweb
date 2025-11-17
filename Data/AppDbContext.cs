@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using DBheartzAPI.Models;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using System.ComponentModel.DataAnnotations.Schema;
 using DBheartzAPI.DTO;
 namespace DBheartzAPI.Data
 {
@@ -51,10 +52,13 @@ namespace DBheartzAPI.Data
         public DbSet<UsuarioDTO> UsuarioDTO { get; set; } // Só pra poder mapear
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            foreach (var entity in modelBuilder.Model.GetEntityTypes())
-            {
-                entity.SetTableName(entity.DisplayName()); // força usar nome da classe, sem pluralizar
-            }
+           foreach (var entity in modelBuilder.Model.GetEntityTypes())
+    {
+        // ignorar tabelas com TableAttribute
+        var tableAttr = entity.ClrType.GetCustomAttributes(typeof(TableAttribute), true).FirstOrDefault();
+        if (tableAttr == null)
+            entity.SetTableName(entity.DisplayName()); 
+    }
             var dateOnlyConverter = new ValueConverter<DateOnly, DateTime>(
      d => d.ToDateTime(TimeOnly.MinValue),     // Como salvar no banco (DateOnly -> DateTime)
      d => DateOnly.FromDateTime(d));           // Como ler do banco (DateTime -> DateOnly)
@@ -81,6 +85,7 @@ namespace DBheartzAPI.Data
         }
     }
 }
+
 
 
 
