@@ -47,6 +47,7 @@ namespace DBheartzAPI.Data
         public DbSet<ComentarioShow> ComentarioShows { get; set; }
         public DbSet<CurtidaComentarioShow> CurtidaComentarioShows { get; set; }
         public DbSet<CurtidaComentarioMusica> CurtidaComentarioMusicas { get; set; }
+        public DbSet<RespostaComentarioAlbum> RespostaComentarioAlbuns { get; set; }
         public DbSet<UsuarioDTO> UsuarioDTO { get; set; } // Só pra poder mapear
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -80,6 +81,7 @@ namespace DBheartzAPI.Data
         }
     }
 }
+
 
 
 
