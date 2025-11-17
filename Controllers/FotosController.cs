@@ -56,7 +56,28 @@ namespace DBheartzAPI.Controllers
 
      return Ok(comunidades);
  }
+   [HttpGet("buscar-foto/{codfoto}")]
+  public async Task<ActionResult<IEnumerable<Foto>>> BuscarTodosFoto(int codfoto)
+  {
+      var sql = @"
+  SELECT m.*
+  FROM foto m
+  WHERE m.codfoto = {0}";
+
+      var comunidades = await _context.Fotos
+          .FromSqlRaw(sql,codfoto)
+          .AsNoTracking()
+          .FirstOrDefaultAsync();
+
+      if (comunidades == null)
+      {
+          return NotFound("Fotos n existem.");
+      }
+
+      return Ok(comunidades);
+  }
     }
 }
+
 
 
