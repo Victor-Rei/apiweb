@@ -52,9 +52,24 @@ namespace DBheartzAPI.Controllers
 
       return Ok(new { segue = resultado == 1 });
   }
+    [HttpGet("contar-seguidorartista/{codseguido}")]
+  public async Task<IActionResult> ContarSeguidorArtista( int codseguido)
+  {
+      var sql = @"
+
+SELECT * FROM seguidor_artista 
+WHERE codseguido = @codseguido";
+
+      var resultado = await _context.Database.SqlQueryRaw<int>(sql,
+          new SqlParameter("@codseguido", codseguido)
+      ).CountAsync();
+
+      return Ok(resultado);
+  }
     }
   
 }
+
 
 
 
