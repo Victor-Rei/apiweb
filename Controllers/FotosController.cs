@@ -37,6 +37,26 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Foto deletada do banco.");
         }
+          [HttpGet("buscar-todosfoto")]
+ public async Task<ActionResult<IEnumerable<Foto>>> BuscarTodosFoto()
+ {
+     var sql = @"
+ SELECT m.*
+ FROM foto m";
+
+     var comunidades = await _context.Fotos
+         .FromSqlRaw(sql)
+         .AsNoTracking()
+         .ToListAsync();
+
+     if (comunidades == null || comunidades.Count == 0)
+     {
+         return NotFound("Fotos n existem.");
+     }
+
+     return Ok(comunidades);
+ }
     }
 }
+
 
