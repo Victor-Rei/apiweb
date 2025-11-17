@@ -21,7 +21,7 @@ namespace DBheartzAPI.Controllers
             var codUsuParam = new SqlParameter("@codusu", codusu);
             var codmensagemParam = new SqlParameter("@codcomentarioalbum", codcomentarioalbum);
             await _context.Database.ExecuteSqlRawAsync(
-                "EXEC inserirCurtidaComentarioAlbum @codcomentarioalbum,@codusu",
+                  "INSERT curtida_comentario_show(codcomentarioshow,codusuario) VALUES (@codcomentarioShow,@codusu)",
                 codmensagemParam, codUsuParam
                 );
             return Ok("Curtida de mensagem de álbum inserida no banco.");
@@ -59,5 +59,6 @@ namespace DBheartzAPI.Controllers
  }
     }
 }
+
 
 
