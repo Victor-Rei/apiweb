@@ -36,8 +36,7 @@ namespace DBheartzAPI.Controllers
                 );
             return Ok("Registro de usuário seguindo um artista deletado do banco.");
         }
-    }
-      [HttpPost("verificar-seguidorartista/{codseguidor}/{codseguido}")]
+            [HttpPost("verificar-seguidorartista/{codseguidor}/{codseguido}")]
   public async Task<IActionResult> VerificarSeguidorArtista(int codseguidor, int codseguido)
   {
       var sql = @"
@@ -53,5 +52,8 @@ namespace DBheartzAPI.Controllers
 
       return Ok(new { segue = resultado == 1 });
   }
+    }
+  
 }
+
 
