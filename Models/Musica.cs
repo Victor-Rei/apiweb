@@ -17,8 +17,10 @@ namespace DBheartzAPI.Models
         public string Letra { get; set; }
         public string Idioma { get; set; }
         public DateOnly DataCriacao { get; set; }
+         [NotMapped] // <-- Adicione esta linha
         public string? FotoCapaAlbum { get; set; }
 
     }
 }
+
 
