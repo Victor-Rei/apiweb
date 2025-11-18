@@ -43,6 +43,21 @@ namespace DBheartzAPI.Controllers
             );
             return Ok("Registro de compra de foto deletado do banco.");
         }
+[HttpGet("fotos-compradas/{codusu}")]
+public async Task<ActionResult<List<int>>> BuscarFotosCompradas(int codusu)
+{
+    var sql = @"
+        SELECT codFoto 
+        FROM usuario_foto 
+        WHERE codusuario = @codusu";
+    
+    // Executa a query e mapeia para uma lista de inteiros (codFoto)
+    var fotosCompradas = await _context.Database
+        .SqlQueryRaw<int>(sql, new SqlParameter("@codusu", codusu))
+        .ToListAsync();
 
+    return fotosCompradas;
+}
     }
 }
+
